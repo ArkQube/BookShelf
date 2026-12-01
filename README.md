@@ -43,3 +43,36 @@ Offline Android app for tracking a library book inventory and lending status usi
 - `navigation/` — `NavRoutes.kt` (`Catalog`, `AddBook`, `BookDetail`), `NavGraph.kt` (`Scaffold` + `NavigationBar` + `NavHost`)
 - `screens/` — `CatalogScreen.kt`, `AddBookScreen.kt`, `BookDetailScreen.kt`
 - `MainActivity.kt` — App entry point
+
+---
+
+<details>
+<summary>App Name / Project Rename Instructions (BookShelf → LibraryTracker)</summary>
+
+### What to Replace
+
+| File | Current Value | Replace With |
+|---|---|---|
+| `app/src/main/res/values/strings.xml` | `<string name="app_name">BookShelf</string>` | `<string name="app_name">LibraryTracker</string>` |
+| `settings.gradle.kts` *(optional)* | `rootProject.name = "BookShelf"` | `rootProject.name = "LibraryTracker"` |
+| `app/src/main/res/values/themes.xml` *(optional)* | `Theme.BookShelf` | `Theme.LibraryTracker` |
+| `app/src/main/AndroidManifest.xml` *(optional)* | `android:theme="@style/Theme.BookShelf"` | `android:theme="@style/Theme.LibraryTracker"` |
+
+### One-Shot Command (PowerShell — run inside `BookShelf` folder)
+```powershell
+(Get-Content app/src/main/res/values/strings.xml) -replace 'BookShelf', 'LibraryTracker' | Set-Content app/src/main/res/values/strings.xml
+(Get-Content settings.gradle.kts) -replace 'BookShelf', 'LibraryTracker' | Set-Content settings.gradle.kts
+(Get-Content app/src/main/res/values/themes.xml) -replace 'Theme.BookShelf', 'Theme.LibraryTracker' | Set-Content app/src/main/res/values/themes.xml
+(Get-Content app/src/main/AndroidManifest.xml) -replace 'Theme.BookShelf', 'Theme.LibraryTracker' | Set-Content app/src/main/AndroidManifest.xml
+.\gradlew.bat assembleDebug
+```
+
+### One-Shot Command (macOS / Linux — run inside `BookShelf` folder)
+```bash
+sed -i 's/BookShelf/LibraryTracker/g' app/src/main/res/values/strings.xml settings.gradle.kts app/src/main/res/values/themes.xml app/src/main/AndroidManifest.xml
+./gradlew assembleDebug
+```
+
+After running the command, click **Sync Now** in Android Studio and **Run (`▶`)**.
+
+</details>
